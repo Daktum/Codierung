@@ -1,5 +1,8 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.Stack;
 
 public class Baum {
 
@@ -21,7 +24,7 @@ public class Baum {
         b3.setRight(b5);   //  6 → rechts 7 (links leer)
         b4.setLeft(b6);    // 11 → links 10 (rechts leer)
 
-        */
+
         BinTree b0 = new BinTree(50);   // Wurzel
         BinTree b1 = new BinTree(30);
         BinTree b2 = new BinTree(70);
@@ -38,7 +41,30 @@ public class Baum {
         b2.setLeft(b5);    // 70 → links  60
         b2.setRight(b6);   // 70 → rechts 80
         b4.setRight(b7);   // 40 → rechts 45
+        */
 
+        BinTree b0  = new BinTree("+");   // Wurzel
+        BinTree b1  = new BinTree("*");
+        BinTree b2  = new BinTree("*");
+        BinTree b3  = new BinTree("+");
+        BinTree b4  = new BinTree("3");
+        BinTree b5  = new BinTree("4");
+        BinTree b6  = new BinTree("+");
+        BinTree b7  = new BinTree("35");
+        BinTree b8  = new BinTree("15");
+        BinTree b9  = new BinTree("31");
+        BinTree b10 = new BinTree("9");
+
+        b0.setLeft(b1);    // +  → links  *
+        b0.setRight(b2);   // +  → rechts *
+        b1.setLeft(b3);    // *  → links  +
+        b1.setRight(b4);   // *  → rechts 3
+        b2.setLeft(b5);    // *  → links  4
+        b2.setRight(b6);   // *  → rechts +
+        b3.setLeft(b7);    // +  → links  35
+        b3.setRight(b8);   // +  → rechts 15
+        b6.setLeft(b9);    // +  → rechts 31
+        b6.setRight(b10);  // +  → rechts 9
 
         BinTree p = b0;
         /*
@@ -58,8 +84,59 @@ public class Baum {
         System.out.println(sum(p));
 
          */
-        System.out.println(numberLeaves(p));
 
+        System.out.println(berechne(p));
+        structure(p);
+
+        System.out.println(prüfe("(3·(4+5)+6·7))+3"));
+
+    }
+
+    static boolean prüfe(String s) {
+        Stack st = new Stack();
+
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '(') {
+                st.push(c);
+            } else if (c == ')') {
+                if (st.isEmpty()) return false;
+                st.pop();
+            }
+        }
+        return st.isEmpty();
+    }
+
+    public static int ersterPruefwert(int[] id) {
+        int anzahl = 0;
+
+        for (int i = 0; i < id.length; i++) {
+            if (id[i] % 2 != 0) {
+                anzahl++;
+            }
+        }
+
+        return anzahl;
+    }
+
+
+
+    static int berechne(BinTree p) {
+        if (p.isLeaf()){
+            return wert((String) p.getItem());
+        }
+        if (p.getItem().equals("*")){
+            return berechne(p.getLeft()) * berechne(p.getRight());
+        }
+        if (p.getItem().equals("+")){
+            return berechne(p.getLeft()) + berechne(p.getRight());
+        }
+
+        return 0;
+    }
+
+    static int wert(String z) {
+        return Integer.parseInt(z);
     }
 
     static void preorder(BinTree p) {
